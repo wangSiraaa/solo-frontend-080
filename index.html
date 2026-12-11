@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>机场冷链货站 · 三万运单时序回放台与舱位放行端</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark">❄</span>
+          <div>
+            <h1>机场冷链货站 · 货运时序回放台</h1>
+            <p class="brand-sub">Cold-Chain Cargo Replay &amp; Release Station · 本机运行 · 2026-12-11 当班</p>
+          </div>
+        </div>
+        <div class="top-pills">
+          <span class="pill" id="clock-pill">站钟 --:--:-- UTC</span>
+          <span class="pill pill-live"><i class="live-dot"></i>运单流水启服即生</span>
+          <button type="button" class="btn btn-primary" data-open-drawer>开启时序回放抽屉</button>
+        </div>
+      </header>
+      <main id="home" class="home" aria-label="当日航班货邮总览"></main>
+      <footer class="footer">
+        数据由本机确定性生成器产出（32,000 条运单时序点 + 44 组极值尖峰锚点）· 回放组件在打开抽屉时动态引入 · 放行单哈希链永久落锁
+      </footer>
+    </div>
+
+    <div id="drawer-root" class="drawer-root" hidden>
+      <div class="drawer-backdrop" data-close></div>
+      <aside class="drawer" role="dialog" aria-modal="true" aria-label="货运时序回放抽屉">
+        <header class="drawer-head">
+          <div class="drawer-title">
+            <span>时序回放 / 舱位放行</span>
+            <small>极值尖峰保真 · 松手零漂移 · 慢帧不得倒盖定格</small>
+          </div>
+          <nav class="drawer-tabs" role="tablist">
+            <button type="button" class="dtab is-active" data-tab="replay">① 时序回放台</button>
+            <button type="button" class="dtab" data-tab="release">② 舱位放行端</button>
+          </nav>
+          <button type="button" class="drawer-close" data-close aria-label="关闭抽屉">✕</button>
+        </header>
+        <div class="drawer-body">
+          <section class="drawer-tab is-active" data-tab-panel="replay">
+            <div id="replay-mount" class="mount"></div>
+          </section>
+          <section class="drawer-tab" data-tab-panel="release" hidden>
+            <div id="release-mount" class="mount"></div>
+          </section>
+        </div>
+      </aside>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

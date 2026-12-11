@@ -1,0 +1,20 @@
+{
+  "name": "cold-chain-cargo-replay-station",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "机场冷链货站三万运单时间轴高频滑块回放台 + 舱位放行端（极值尖峰保真 / 松手零漂移 / 放行单永久锁存）",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node scripts/verify-core.mjs",
+    "verify:browser": "node scripts/verify-browser.mjs",
+    "report": "node scripts/verify-report.mjs",
+    "verify": "node scripts/verify-core.mjs && node scripts/verify-browser.mjs && node scripts/verify-report.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.49.1"
+  }
+}
